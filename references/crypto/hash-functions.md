@@ -12,6 +12,8 @@
 - 1) length extension 2) brute 3) 構造解析 の順で当てる
 
 ## Tools
+- [hash_extender](https://github.com/iagox86/hash_extender): Length extension attack自動化
+    - `hash_extender --data "" --secret <len> --append <string> --signature <sig> --format <md5/sha1>`
 - hashpump / length-extension実装
 - hashcat/john（最小限に）
 - Python差分テスト（bit-level）

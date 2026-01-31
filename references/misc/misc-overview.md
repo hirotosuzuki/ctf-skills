@@ -39,10 +39,17 @@ Jeopardyでは必ず出題され、Easy問題が多いため確実に取りた�
 - 破損QR修復: マスクパターン、エラー訂正
 - Data Matrix, PDF417
 
-### PPC (Professional Programming Competition)
-- アルゴリズム問題: 大量計算、最適化
-- nc接続で自動応答: pwntools使用
-- 時間制限あり: 効率的な実装必須
+### Windows / Logical Puzzles
+- **Windows Trivia**: レジストリ、NTFS代替データストリーム(ADS)、イベントログ
+- **XOR Logic**: 複雑な排他的論理和の関係性、bit操作パズル
+- **OS依存の挙動**: Powershell制限、Windows Defender回避
+- **Unicode Normalization**: NFC/NFDの差異を利用した情報隠蔽（「ゴ」と「コ＋濁点」等）
+- **Regex Exercise**: 複雑な条件を組み合わせた正規表現によるフラグ検索
+
+### Programming / Math
+- **PPC (Professional Programming Competition)**: アルゴリズム問題、大量計算
+- **PRNG / LFSR**: 線形帰還シフトレジスタの周期計算、乱数生成器の復元
+- **Matrix Operations**: 行列積の逆演算、LUP分解の可視化
 
 ### Jail Escape
 - Python sandbox: `__builtins__`, `__import__`

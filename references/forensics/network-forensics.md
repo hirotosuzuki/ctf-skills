@@ -2,10 +2,10 @@
 
 ## Skill
 - PCAP構造理解：Ethernet/IP/TCP/UDP/アプリ層の階層と境界
+- IPアドレス変換：バイト列(`\xac\x1d...`) ↔ ドット10進形式 (`172.29...`) の即時変換
 - プロトコル解析：HTTP/DNS/TLS/FTP/SMTP/カスタムプロトコルの即時分類
-- ストリーム再構成：TCPセッション/HTTPトランザクション/ファイル抽出
+- ストリーム再構成：TCPセッション(3-way handshake)/HTTPトランザクション/ファイル抽出
 - 異常検出：exfiltration/C2/tunnel/covert channelの特徴認識
-- 暗号化通信：TLS復号（SSLKEYLOG）、弱い暗号、証明書検証不備
 
 ## Attack Patterns (CTF頻出)
 - DNS Exfiltration：長いサブドメイン/TXTレコード/高エントロピー
@@ -22,6 +22,14 @@
 5. **Decode**: Base64/hex/暗号化の解除
 
 ## Essential Commands
+
+### Quick Utils
+```python
+# IPアドレス変換 (bytes to string)
+python3 -c "import socket, struct; print(socket.inet_ntoa(b'\xac\x1d\xef\xfd'))"
+# または手動
+python3 -c "print('.'.join(str(c) for c in b'\xac\x1d\xef\xfd'))"
+```
 
 ### tshark (CLI解析の主力)
 ```bash
