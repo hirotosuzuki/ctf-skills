@@ -7,6 +7,7 @@
 | NX無効 | Easy | シェルコード直接実行 |
 | NX有効, PIE無効 | Medium | ret2plt, ROP |
 | NX+PIE有効 | Hard | Leak→ret2libc |
+| 著名CVE (Shellshock等) | Medium | CVE特定→既知のPayload |
 | Canary有効 | Hard | Canary leak or bypass |
 
 ## Skill

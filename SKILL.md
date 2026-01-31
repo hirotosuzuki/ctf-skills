@@ -74,8 +74,10 @@ python3 scripts/crypto_tools.py sbxor --hex "..."
 - XSS: Reflected/Stored → admin cookie奪取 → flag表示
 - SSRF: 内部サービス→metadata/admin endpoint
 - SSTI: テンプレートエンジン特定→RCE→flag読み出し
-- Path Traversal / LFI: `/etc/passwd`確認→flag.txt
-- Deserialization: 言語特定→gadget chain→RCE
+- Path Traversal / LFI: `/proc/self/cmdline`確認→ソースコード/設定読み出し
+- JWT: 署名鍵のブルートフォース、`alg: none`改竄
+
+**詳細**: `references/web/` (`sqli.md`, `ssrf.md`, `xss.md`, `jwt.md`, `recon.md`)
 
 **初動**:
 ```bash
@@ -88,9 +90,13 @@ python3 scripts/web_scanner.py endpoints https://target/
 **保護機構を見て攻撃手法を決定。**
 
 - Buffer Overflow: NX off → shellcode, NX on → ROP
-- Format String: leak → GOT overwrite
+- Format String: leak → GOT overwrite, positional arguments (`%7$s`)
 - Heap: UAF, double free, tcache poisoning
+- Integer Overflow: 演算結果のラップアラウンドによるロジック破壊
+- 著名CVE: Shellshock (CVE-2014-6271) 等の既知攻撃
 - 保護機構確認: `checksec ./binary`
+
+**詳細**: `references/pwn/` (`buffer-overflow.md`, `vulnerability-patterns.md`)
 
 **初動**:
 ```bash
@@ -121,8 +127,10 @@ strings ./binary | grep -E "flag|correct|wrong"
 - ファイルカービング: binwalk, foremost
 - ステガノグラフィ: LSB, palette, EXIF
 - メモリダンプ: Volatility3でプロセス/ファイル抽出
-- ディスクイメージ: sleuthkit, autopsy
+- ディスクイメージ: VHD/E01解析、削除済みZIPの復旧、USB接続痕跡 (serial number)
 - PCAP: → Network参照
+
+**詳細**: `references/forensics/` (`file-analysis.md`, `disk-forensics.md`, `network-forensics.md`, `memory-forensics.md`)
 
 **初動**:
 ```bash
@@ -137,9 +145,12 @@ exiftool suspicious_file  # 画像の場合
 **通信の中からflagを抽出。**
 
 - HTTP: リクエスト/レスポンスボディ、ヘッダ内
-- DNS: exfiltration（長いサブドメイン、TXTレコード）
+- DNS: exfiltration（長いサブドメイン、TXTレコード）、banner/version (`bind.version`)
 - TCP/UDP: ストリーム再構成、カスタムプロトコル
+- SNMP: コミュニティ名特定 (`onesixtyone`) → プロセス/設定情報の列挙
 - TLS: SSLKEYLOG復号、証明書情報
+
+**詳細**: `references/network/network-analysis.md`
 
 **初動**:
 ```bash
